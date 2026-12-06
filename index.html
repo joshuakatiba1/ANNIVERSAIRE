@@ -517,13 +517,16 @@ function startSlideshow() {
 
 // SHOW PHOTO
 function displaySlide(index) {
-  slides.forEach(slide => slide.classList.remove("active"));
+  slides.forEach(slide => {
+    slide.classList.remove("active");
+  });
 
   slides[index].classList.add("active");
 
-document.getElementById("counter").textContent =
-  '${index + 1} / ${slides.length}';
+  document.getElementById("counter").textContent =
+    (index + 1) + " / " + slides.length;
 }
+
 
 // NEXT
 function nextSlide() {
