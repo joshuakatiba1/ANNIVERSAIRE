@@ -289,7 +289,7 @@ button {
       the love and everything in between.
     </p>
 
-  <button class="main-btn" onclick="document.getElementById('letter').classList.add('active'); document.getElementById('welcome').classList.remove('active');">
+ <button class="main-btn" onclick="openLetter()">
   Open your surprise ♥️
 </button>
 
@@ -338,11 +338,7 @@ Here is a slide show of the journey we've had and the memories we made.</div>
     </div>
 
     <div class="center">
-      <button class="main-btn" onclick="
-document.getElementById('letter').classList.remove('active');
-document.getElementById('memories').classList.add('active');
-window.scrollTo(0,0);
-">
+    <button class="main-btn" onclick="startSlideshow()">
   Relive Our Memories ♥️
 </button>
     </div>
@@ -469,64 +465,57 @@ window.scrollTo(0,0);
 
 <script>
 
-const songOne = document.getElementById("songOne");
-const songTwo = document.getElementById("songTwo");
-
 let currentSlide = 0;
 let slideshowTimer = null;
 let isPlaying = true;
 
 const slides = document.querySelectorAll(".slide");
 
-// SCREEN NAVIGATION
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
   });
 
-  const target = document.getElementById(id);
-
-  if (target) {
-    target.classList.add("active");
-    window.scrollTo(0, 0);
-  }
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
 }
 
-// OPEN SURPRISE
-document.getElementById("openSurprise").addEventListener("click", function() {
-  songTwo.pause();
-
-  songOne.volume = 0.75;
-  songOne.play().catch(error => {
-    console.log("Music could not play:", error);
-  });
-
+// OPEN LETTER
+function openLetter() {
   showScreen("letter");
-});
+
+  const songOne = document.getElementById("songOne");
+  const songTwo = document.getElementById("songTwo");
+
+  songTwo.pause();
+  songOne.volume = 0.75;
+  songOne.play().catch(() => {});
+}
 
 // START SLIDESHOW
 function startSlideshow() {
+  const songOne = document.getElementById("songOne");
+  const songTwo = document.getElementById("songTwo");
+
   songOne.pause();
 
   songTwo.currentTime = 0;
   songTwo.volume = 0.75;
-
-  songTwo.play().catch(error => {
-    console.log("Music could not play:", error);
-  });
+  songTwo.play().catch(() => {});
 
   currentSlide = 0;
   isPlaying = true;
 
+  showScreen("memories");
+  displaySlide(0);
+
   document.getElementById("playPause").textContent =
     "Pause Slideshow";
 
-  showScreen("memories");
-  displaySlide(currentSlide);
   startAutoPlay();
 }
 
-// DISPLAY PHOTO
+// SHOW PHOTO
 function displaySlide(index) {
   slides.forEach(slide => slide.classList.remove("active"));
 
@@ -536,13 +525,13 @@ function displaySlide(index) {
     ${index + 1} / ${slides.length};
 }
 
-// NEXT PHOTO
+// NEXT
 function nextSlide() {
   currentSlide = (currentSlide + 1) % slides.length;
   displaySlide(currentSlide);
 }
 
-// PREVIOUS PHOTO
+// PREVIOUS
 function previousSlide() {
   currentSlide =
     (currentSlide - 1 + slides.length) % slides.length;
@@ -550,12 +539,14 @@ function previousSlide() {
   displaySlide(currentSlide);
 }
 
-// AUTOMATIC SLIDESHOW
+// AUTOMATIC PLAY
 function startAutoPlay() {
   clearInterval(slideshowTimer);
 
   slideshowTimer = setInterval(() => {
-    if (isPlaying) nextSlide();
+    if (isPlaying) {
+      nextSlide();
+    }
   }, 4000);
 }
 
