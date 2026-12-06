@@ -289,8 +289,8 @@ button {
       the love and everything in between.
     </p>
 
-    <button class="main-btn" onclick="openLetter()">
-      Open your surprise ♥️
+    <button class="main-btn" 
+      id="Open your surprise ♥️
     </button>
 
   </div>
@@ -474,42 +474,42 @@ let isPlaying = true;
 
 const slides = document.querySelectorAll(".slide");
 
+// SCREEN NAVIGATION
 function showScreen(id) {
-
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
   });
 
-  document.getElementById(id).classList.add("active");
+  const target = document.getElementById(id);
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  if (target) {
+    target.classList.add("active");
+    window.scrollTo(0, 0);
+  }
 }
 
-// OPEN LETTER AND PLAY EVANGELINE
-
-function openLetter() {
-
+// OPEN SURPRISE
+document.getElementById("openSurprise").addEventListener("click", function() {
   songTwo.pause();
 
   songOne.volume = 0.75;
-  songOne.play().catch(() => {});
+  songOne.play().catch(error => {
+    console.log("Music could not play:", error);
+  });
 
   showScreen("letter");
-}
+});
 
-// START SLIDESHOW AND CHANGE MUSIC
-
+// START SLIDESHOW
 function startSlideshow() {
-
   songOne.pause();
 
   songTwo.currentTime = 0;
   songTwo.volume = 0.75;
 
-  songTwo.play().catch(() => {});
+  songTwo.play().catch(error => {
+    console.log("Music could not play:", error);
+  });
 
   currentSlide = 0;
   isPlaying = true;
@@ -518,19 +518,13 @@ function startSlideshow() {
     "Pause Slideshow";
 
   showScreen("memories");
-
   displaySlide(currentSlide);
-
   startAutoPlay();
 }
 
-// DISPLAY SELECTED PHOTO
-
+// DISPLAY PHOTO
 function displaySlide(index) {
-
-  slides.forEach(slide => {
-    slide.classList.remove("active");
-  });
+  slides.forEach(slide => slide.classList.remove("active"));
 
   slides[index].classList.add("active");
 
@@ -539,18 +533,13 @@ function displaySlide(index) {
 }
 
 // NEXT PHOTO
-
 function nextSlide() {
-
   currentSlide = (currentSlide + 1) % slides.length;
-
   displaySlide(currentSlide);
 }
 
 // PREVIOUS PHOTO
-
 function previousSlide() {
-
   currentSlide =
     (currentSlide - 1 + slides.length) % slides.length;
 
@@ -558,30 +547,21 @@ function previousSlide() {
 }
 
 // AUTOMATIC SLIDESHOW
-
 function startAutoPlay() {
-
   clearInterval(slideshowTimer);
 
   slideshowTimer = setInterval(() => {
-
-    if (isPlaying) {
-      nextSlide();
-    }
-
+    if (isPlaying) nextSlide();
   }, 4000);
 }
 
-// PAUSE AND RESUME
-
+// PAUSE / RESUME
 function toggleSlideshow() {
-
   isPlaying = !isPlaying;
 
   document.getElementById("playPause").textContent =
     isPlaying ? "Pause Slideshow" : "Resume Slideshow";
 }
-
 </script>
 
 </body>
