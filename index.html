@@ -338,9 +338,13 @@ Here is a slide show of the journey we've had and the memories we made.</div>
     </div>
 
     <div class="center">
-      <button class="main-btn" onclick="startSlideshow()">
-        Relive Our Memories ♥️
-      </button>
+      <button class="main-btn" onclick="
+document.getElementById('letter').classList.remove('active');
+document.getElementById('memories').classList.add('active');
+window.scrollTo(0,0);
+">
+  Relive Our Memories ♥️
+</button>
     </div>
 
   </div>
