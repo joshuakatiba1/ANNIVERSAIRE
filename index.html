@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Beautiful Journey ❤️</title>
+
+<style>
+:root {
+  --sage: #87977c;
+  --dark-sage: #52634c;
+  --brown: #795b46;
+  --dark-brown: #493629;
+  --cream: #f5efe3;
+  --light: #fffaf1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark-brown);
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  padding: 30px 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* OPENING SCREEN */
+
+#welcome {
+  background:
+    linear-gradient(rgba(54,43,32,.58),
+                    rgba(54,43,32,.58)),
+    url("background.jpg") center/cover no-repeat;
+  color: white;
+  text-align: center;
+}
+
+.welcome-content {
+  max-width: 550px;
+  padding: 35px 20px;
+}
+
+.welcome-content h1 {
+  font-size: clamp(38px, 8vw, 65px);
+  margin: 20px 0;
+  font-weight: normal;
+}
+
+.welcome-content p {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.main-btn {
+  background: var(--sage);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 32px;
+  font-size: 16px;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  background: var(--brown);
+  transform: translateY(-3px);
+}
+
+/* LETTER SECTION */
+
+#letter {
+  background: var(--cream);
+  align-items: flex-start;
+}
+
+.letter-container {
+  max-width: 750px;
+  width: 100%;
+  margin: 35px auto;
+  background: var(--light);
+  padding: clamp(25px, 6vw, 55px);
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(65,48,32,.10);
+  border: 1px solid #e4d9c8;
+}
+
+.eyebrow {
+  color: var(--sage);
+  letter-spacing: 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.letter-container h2 {
+  font-size: clamp(30px, 6vw, 42px);
+  text-align: center;
+  color: var(--brown);
+  font-weight: normal;
+  margin-bottom: 30px;
+}
+
+.letter-text {
+  font-size: 17px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.special-photo {
+  margin: 30px 0;
+  text-align: center;
+}
+
+.special-photo img {
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 6px solid white;
+  box-shadow: 0 5px 20px rgba(0,0,0,.12);
+}
+
+.photo-caption {
+  color: var(--sage);
+  font-style: italic;
+  margin-top: 12px;
+}
+
+.signature {
+  text-align: center;
+  color: var(--brown);
+  font-size: 24px;
+  margin: 35px 0;
+  font-style: italic;
+}
+
+.center {
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* SLIDESHOW */
+
+#memories {
+  background: #e9ede3;
+  flex-direction: column;
+  text-align: center;
+}
+
+.slideshow-container {
+  max-width: 750px;
+  width: 100%;
+  padding: 25px 15px;
+}
+
+.slideshow-container h2 {
+  font-size: clamp(32px, 6vw, 48px);
+  color: var(--dark-sage);
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+
+.slideshow-container > p {
+  margin-bottom: 25px;
+  line-height: 1.7;
+}
+
+.slide-frame {
+  background: white;
+  padding: 12px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+.slide {
+  display: none;
+}
+
+.slide.active {
+  display: block;
+  animation: fade .8s ease;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  height: min(65vh, 500px);
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f3eee5;
+}
+
+.slide-caption {
+  padding: 15px 5px 8px;
+  font-style: italic;
+  color: var(--brown);
+  font-size: 17px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  border: none;
+  background: var(--dark-sage);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-size: 15px;
+}
+
+.controls button:hover {
+  background: var(--brown);
+}
+
+#counter {
+  color: var(--dark-brown);
+  font-size: 14px;
+}
+
+.final-message {
+  margin-top: 35px;
+  color: var(--brown);
+  font-size: 23px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+@keyframes fade {
+  from {opacity: .3; transform: translateY(5px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@media(max-width: 600px) {
+  .letter-text { font-size: 16px; }
+  .slide img { height: 55vh; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="songOne" src="evangeline.mp3" loop></audio>
+<audio id="songTwo" src="knock-you-down.mp3" loop></audio>
+
+<!-- WELCOME -->
+<section id="welcome" class="screen active">
+  <div class="welcome-content">
+
+    <p style="letter-spacing:5px;">
+      A LITTLE SOMETHING FOR YOU
+    </p>
+
+    <h1>Our Beautiful Journey ♥️</h1>
+
+    <p>
+      To my favourite person,<br>
+      Here's to the memories, the laughter,
+      the love and everything in between.
+    </p>
+
+    <button class="main-btn" onclick="openLetter()">
+      Open your surprise ♥️
+    </button>
+
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section id="letter" class="screen">
+
+  <div class="letter-container">
+
+    <p class="eyebrow">A celebration of us</p>
+
+    <h2>To My Evangeline ♥️</h2>
+
+    <div class="letter-text">Good morning love♥️.
+
+Hope you are well.
+
+This year has been amazing and I'm glad I got to spend it with you😌😌.
+
+You have been an amazing and always my Evangeline ♥️.
+
+Remember the first time we met🥲
+
+Funny thing is that it's the same day as your graduation day. I'm really glad that I met you. You have been a breathe of fresh air in my life. Honestly I never knew how it was going to be when we went on our first date but I'm glad of how it turned out😌😌.</div>
+
+    <!-- FEATURED PHOTO -->
+    <div class="special-photo">
+      <img src="special-picture.jpg"
+           alt="Our special memory">
+
+      <p class="photo-caption">
+        One of my favourite memories of us ♥️
+      </p>
+    </div>
+
+    <div class="letter-text">The year just flew by and here we are on the last stretch and I hope we can make even more memories. Thankyou for the support you've shown me and I'm glad I get to spend the rest of my life with this amazing soul.
+
+I love you HOT STUFF and will always strive to show up for you in every situation my love♥️.
+
+Here is a slide show of the journey we've had and the memories we made.</div>
+
+    <div class="signature">
+      Forever grateful for you ♥️
+    </div>
+
+    <div class="center">
+      <button class="main-btn" onclick="startSlideshow()">
+        Relive Our Memories ♥️
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- SLIDESHOW -->
+<section id="memories" class="screen">
+
+  <div class="slideshow-container">
+
+    <p class="eyebrow">Every picture tells a story</p>
+
+    <h2>Our Journey ♥️</h2>
+
+    <p>
+      A little collection of the beautiful moments
+      we've shared together.
+    </p>
+
+    <div class="slide-frame">
+
+      <!-- ORIGINAL 10 PHOTOS -->
+
+      <div class="slide active">
+        <img src="photo1.jpg" alt="Memory 1">
+        <p class="slide-caption">A beautiful beginning ♥️</p>
+      </div>
+
+      <div class="slide">
+        <img src="photo2.jpg" alt="Memory 2">
+        <p class="slide-caption">Another beautiful memory ♥️</p>
+      </div>
+
+      <div class="slide">
+        <img src="photo3.jpg" alt="Memory 3">
+        <p class="slide-caption">Moments worth keeping ♥️</p>
+      </div>
+
+      <div class="slide">
+        <img src="photo4.jpg" alt="Memory 4">
+        <p class="slide-caption">You make everything special ♥️</p>
+      </div>
+
+      <div class="slide">
+        <img src="photo5.jpg" alt="Memory 5">
+        <p class="slide-caption">My favourite person ♥️</p>
+      </div>
+
+      <div class="slide">
+        <img src="photo6.jpg" alt="Memory 6">
+        <p class="slide-caption">Here's to many more ♥️</p>
+      </div>
+
+      <div class="slide">
+        <img src="photo7.jpg" alt="Memory 7">
+        <p class="slide-caption">Beautiful moments together ♥️</p>
+      </div>
+
+      <div class="slide">
+        <img src="photo8.jpg" alt="Memory 8">
+        <p class="slide-caption">A memory to treasure ♥️</p>
+      </div>
+
+      <div class="slide">
+        <img src="photo9.jpg" alt="Memory 9">
+        <p class="slide-caption">More reasons to smile ♥️</p>
+      </div>
+
+      <div class="slide">
+        <img src="photo10.jpg" alt="Memory 10">
+        <p class="slide-caption">Our beautiful journey ♥️</p>
+      </div>
+
+      <!-- THREE NEW PHOTOS -->
+
+      <div class="slide">
+        <img src="photo11.jpg" alt="Memory 11">
+        <p class="slide-caption">That beautiful smile ♥️</p>
+      </div>
+
+      <div class="slide">
+        <img src="photo12.jpg" alt="Memory 12">
+        <p class="slide-caption">Moments I will always cherish ♥️</p>
+      </div>
+
+      <div class="slide">
+        <img src="photo13.jpg" alt="Memory 13">
+        <p class="slide-caption">Forever my favourite person ♥️</p>
+      </div>
+
+    </div>
+
+    <div class="controls">
+
+      <button onclick="previousSlide()">
+        ← Previous
+      </button>
+
+      <span id="counter">1 / 13</span>
+
+      <button onclick="nextSlide()">
+        Next →
+      </button>
+
+    </div>
+
+    <div class="controls">
+
+      <button onclick="toggleSlideshow()" id="playPause">
+        Pause Slideshow
+      </button>
+
+    </div>
+
+    <div class="final-message">
+      And this is only the beginning... ♥️<br>
+      I love you, HOT STUFF.
+    </div>
+
+  </div>
+</section>
+
+<script>
+
+const songOne = document.getElementById("songOne");
+const songTwo = document.getElementById("songTwo");
+
+let currentSlide = 0;
+let slideshowTimer = null;
+let isPlaying = true;
+
+const slides = document.querySelectorAll(".slide");
+
+function showScreen(id) {
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+// OPEN LETTER AND PLAY EVANGELINE
+
+function openLetter() {
+
+  songTwo.pause();
+
+  songOne.volume = 0.75;
+  songOne.play().catch(() => {});
+
+  showScreen("letter");
+}
+
+// START SLIDESHOW AND CHANGE MUSIC
+
+function startSlideshow() {
+
+  songOne.pause();
+
+  songTwo.currentTime = 0;
+  songTwo.volume = 0.75;
+
+  songTwo.play().catch(() => {});
+
+  currentSlide = 0;
+  isPlaying = true;
+
+  document.getElementById("playPause").textContent =
+    "Pause Slideshow";
+
+  showScreen("memories");
+
+  displaySlide(currentSlide);
+
+  startAutoPlay();
+}
+
+// DISPLAY SELECTED PHOTO
+
+function displaySlide(index) {
+
+  slides.forEach(slide => {
+    slide.classList.remove("active");
+  });
+
+  slides[index].classList.add("active");
+
+  document.getElementById("counter").textContent =
+    ${index + 1} / ${slides.length};
+}
+
+// NEXT PHOTO
+
+function nextSlide() {
+
+  currentSlide = (currentSlide + 1) % slides.length;
+
+  displaySlide(currentSlide);
+}
+
+// PREVIOUS PHOTO
+
+function previousSlide() {
+
+  currentSlide =
+    (currentSlide - 1 + slides.length) % slides.length;
+
+  displaySlide(currentSlide);
+}
+
+// AUTOMATIC SLIDESHOW
+
+function startAutoPlay() {
+
+  clearInterval(slideshowTimer);
+
+  slideshowTimer = setInterval(() => {
+
+    if (isPlaying) {
+      nextSlide();
+    }
+
+  }, 4000);
+}
+
+// PAUSE AND RESUME
+
+function toggleSlideshow() {
+
+  isPlaying = !isPlaying;
+
+  document.getElementById("playPause").textContent =
+    isPlaying ? "Pause Slideshow" : "Resume Slideshow";
+}
+
+</script>
+
+</body>
+</html>
